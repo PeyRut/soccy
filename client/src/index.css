@@ -13,27 +13,27 @@
   --card-foreground: hsl(0, 0%, 98%);
   --border: hsl(240, 3.7%, 15.9%);
   --input: hsl(240, 3.7%, 15.9%);
-  --primary: hsl(267, 84%, 81%);
-  --primary-foreground: hsl(240, 10%, 3.9%);
+  --primary: hsl(200, 98%, 39%);
+  --primary-foreground: hsl(0, 0%, 98%);
   --secondary: hsl(240, 3.7%, 15.9%);
   --secondary-foreground: hsl(0, 0%, 98%);
-  --accent: hsl(267, 84%, 81%);
-  --accent-foreground: hsl(240, 10%, 3.9%);
+  --accent: hsl(200, 98%, 39%);
+  --accent-foreground: hsl(0, 0%, 98%);
   --destructive: hsl(0, 62.8%, 30.6%);
   --destructive-foreground: hsl(0, 0%, 98%);
-  --ring: hsl(267, 84%, 81%);
+  --ring: hsl(200, 98%, 39%);
   --radius: 0.75rem;
 
   /* Custom SOC Dashboard Variables */
   --primary-900: hsl(240, 73%, 7%);
   --primary-800: hsl(241, 42%, 11%);
   --primary-700: hsl(241, 39%, 14%);
-  --accent-500: hsl(267, 84%, 81%);
-  --accent-600: hsl(267, 70%, 74%);
-  --accent-700: hsl(258, 90%, 66%);
+  --accent-500: hsl(200, 98%, 39%);
+  --accent-600: hsl(200, 85%, 45%);
+  --accent-700: hsl(200, 75%, 55%);
   --glass-light: hsla(0, 0%, 100%, 0.1);
   --glass-medium: hsla(0, 0%, 100%, 0.15);
-  --glass-backdrop: hsla(26, 26%, 46%, 0.9);
+  --glass-backdrop: hsla(200, 50%, 25%, 0.9);
 }
 
 @layer base {

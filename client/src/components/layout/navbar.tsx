@@ -63,7 +63,7 @@ export default function Navbar() {
             whileHover={{ scale: 1.05 }}
             className="flex items-center space-x-4 cursor-pointer"
           >
-            <div className="w-10 h-10 bg-gradient-to-br from-[hsl(267,84%,81%)] to-[hsl(258,90%,66%)] rounded-lg flex items-center justify-center weather-icon-glow">
+            <div className="w-10 h-10 bg-gradient-to-br from-[hsl(200,98%,39%)] to-[hsl(200,85%,45%)] rounded-lg flex items-center justify-center weather-icon-glow">
               <Shield className="w-5 h-5 text-white" />
             </div>
             <div className="hidden sm:block">
@@ -84,7 +84,7 @@ export default function Navbar() {
                   size="sm"
                   className={`btn-secondary ${
                     location === path 
-                      ? 'bg-[hsl(267,84%,81%)] text-[hsl(240,10%,3.9%)] hover:bg-[hsl(267,84%,81%)]' 
+                      ? 'bg-[hsl(200,98%,39%)] text-[hsl(240,10%,3.9%)] hover:bg-[hsl(200,98%,39%)]' 
                       : ''
                   }`}
                 >
@@ -120,7 +120,7 @@ export default function Navbar() {
                   {user.isAdmin ? 'Administrator' : 'User'}
                 </p>
               </div>
-              <div className="w-10 h-10 bg-gradient-to-br from-[hsl(267,84%,81%)] to-[hsl(267,70%,74%)] rounded-full flex items-center justify-center">
+              <div className="w-10 h-10 bg-gradient-to-br from-[hsl(200,98%,39%)] to-[hsl(200,85%,45%)] rounded-full flex items-center justify-center">
                 <User className="w-5 h-5 text-white" />
               </div>
             </motion.div>
@@ -161,7 +161,7 @@ export default function Navbar() {
                   variant="ghost"
                   className={`w-full justify-start btn-secondary ${
                     location === path 
-                      ? 'bg-[hsl(267,84%,81%)] text-[hsl(240,10%,3.9%)]' 
+                      ? 'bg-[hsl(200,98%,39%)] text-[hsl(240,10%,3.9%)]' 
                       : ''
                   }`}
                   onClick={() => setIsMobileMenuOpen(false)}
@@ -175,7 +175,7 @@ export default function Navbar() {
             <div className="pt-4 border-t border-[hsla(0,0%,100%,0.1)]">
               {user && (
                 <div className="flex items-center space-x-3 mb-4 px-3">
-                  <div className="w-8 h-8 bg-gradient-to-br from-[hsl(267,84%,81%)] to-[hsl(267,70%,74%)] rounded-full flex items-center justify-center">
+                  <div className="w-8 h-8 bg-gradient-to-br from-[hsl(200,98%,39%)] to-[hsl(200,85%,45%)] rounded-full flex items-center justify-center">
                     <User className="w-4 h-4 text-white" />
                   </div>
                   <div>

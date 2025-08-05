@@ -41,7 +41,7 @@ export default function NewsFeed() {
         <CardHeader>
           <div className="flex items-center justify-between">
             <CardTitle className="text-xl font-bold text-white flex items-center">
-              <Newspaper className="w-5 h-5 mr-2 text-[hsl(267,84%,81%)]" />
+              <Newspaper className="w-5 h-5 mr-2 text-[hsl(200,98%,39%)]" />
               Cybersecurity Newspaper
             </CardTitle>
             <motion.div
@@ -62,7 +62,7 @@ export default function NewsFeed() {
           <div className="mt-6 pt-4 border-t border-[hsla(0,0%,100%,0.1)]">
             <Button
               variant="ghost"
-              className="w-full text-[hsl(267,84%,81%)] hover:text-[hsl(267,70%,74%)] hover:bg-[hsla(0,0%,100%,0.05)] transition-all duration-200"
+              className="w-full text-[hsl(200,98%,39%)] hover:text-[hsl(200,85%,45%)] hover:bg-[hsla(0,0%,100%,0.05)] transition-all duration-200"
             >
               View All Newspaper
               <ExternalLink className="w-4 h-4 ml-2" />

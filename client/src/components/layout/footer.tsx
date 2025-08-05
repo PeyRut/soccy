@@ -28,17 +28,17 @@ export default function Footer() {
         {/* Time Information */}
         <div className="flex flex-col sm:flex-row items-center space-y-2 sm:space-y-0 sm:space-x-6">
           <div className="flex items-center space-x-2 text-sm text-slate-300">
-            <Clock className="w-4 h-4 text-[hsl(267,84%,81%)]" />
+            <Clock className="w-4 h-4 text-[hsl(200,98%,39%)]" />
             <span>Current Time:</span>
-            <span className="text-[hsl(267,84%,81%)] font-medium">
+            <span className="text-[hsl(200,98%,39%)] font-medium">
               {currentTime.format('MMMM D, YYYY h:mm A')}
             </span>
           </div>
           
           <div className="flex items-center space-x-2 text-sm text-slate-300">
-            <Calendar className="w-4 h-4 text-[hsl(267,84%,81%)]" />
+            <Calendar className="w-4 h-4 text-[hsl(200,98%,39%)]" />
             <span>Next Rotation Update:</span>
-            <span className="text-[hsl(267,84%,81%)] font-medium">
+            <span className="text-[hsl(200,98%,39%)] font-medium">
               {nextUpdate.format('MMMM D, YYYY')}
             </span>
           </div>

@@ -62,7 +62,7 @@ export default function WeatherOverview() {
         <CardHeader>
           <div className="flex items-center justify-between">
             <CardTitle className="text-2xl font-bold text-white flex items-center">
-              <Cloud className="w-6 h-6 mr-2 text-[hsl(267,84%,81%)]" />
+              <Cloud className="w-6 h-6 mr-2 text-[hsl(200,98%,39%)]" />
               7-Day Weather Forecast
             </CardTitle>
             <div className="text-right">
@@ -70,7 +70,7 @@ export default function WeatherOverview() {
                 <MapPin className="w-4 h-4 mr-1" />
                 {APP_CONFIG.LOCATION}
               </div>
-              <div className="flex items-center text-[hsl(267,84%,81%)] text-xs mt-1">
+              <div className="flex items-center text-[hsl(200,98%,39%)] text-xs mt-1">
                 <RefreshCw className="w-3 h-3 mr-1" />
                 Updated {lastUpdated}
               </div>

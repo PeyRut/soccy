@@ -38,7 +38,7 @@ export default function RotationCalendar({ currentDate }: RotationCalendarProps)
     <Card className="glass-card premium-shadow">
       <CardHeader>
         <CardTitle className="text-2xl font-bold text-white flex items-center">
-          <Users className="w-6 h-6 mr-2 text-[hsl(267,84%,81%)]" />
+          <Users className="w-6 h-6 mr-2 text-[hsl(200,98%,39%)]" />
           {currentDate.format('MMMM YYYY')} - Rotation Schedule
         </CardTitle>
       </CardHeader>
@@ -49,7 +49,7 @@ export default function RotationCalendar({ currentDate }: RotationCalendarProps)
           {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((day) => (
             <div
               key={day}
-              className="p-4 text-center font-semibold text-[hsl(267,84%,81%)] border-r border-[hsla(0,0%,100%,0.1)] last:border-r-0"
+              className="p-4 text-center font-semibold text-[hsl(200,98%,39%)] border-r border-[hsla(0,0%,100%,0.1)] last:border-r-0"
             >
               {day}
             </div>
@@ -98,13 +98,13 @@ function CalendarDay({ day, isCurrentMonth, isToday, animationDelay }: CalendarD
       initial={{ opacity: 0, scale: 0.9 }}
       animate={{ opacity: 1, scale: 1 }}
       transition={{ duration: 0.3, delay: animationDelay / 1000 }}
-      className={`min-h-32 p-2 border-r border-[hsla(0,0%,100%,0.1)] last:border-r-0 relative ${
+      className={`min-h-40 p-2 border-r border-[hsla(0,0%,100%,0.1)] last:border-r-0 relative ${
         !isCurrentMonth 
           ? 'bg-[hsla(0,0%,0%,0.2)] text-slate-600' 
           : 'hover:bg-[hsla(0,0%,100%,0.05)] transition-all duration-200'
       } ${
         isToday 
-          ? 'bg-gradient-to-br from-[hsla(267,84%,81%,0.2)] to-[hsla(258,90%,66%,0.2)] border-[hsl(267,84%,81%)]' 
+          ? 'bg-gradient-to-br from-[hsla(200,98%,39%,0.2)] to-[hsla(200,85%,45%,0.2)] border-[hsl(200,98%,39%)]' 
           : ''
       }`}
     >
@@ -126,46 +126,41 @@ function CalendarDay({ day, isCurrentMonth, isToday, animationDelay }: CalendarD
             <div className="w-2 h-2 bg-red-500 rounded-full" title={holiday} />
           )}
           {isToday && (
-            <Badge variant="secondary" className="text-xs px-1 py-0 bg-[hsl(267,84%,81%)] text-white">
+            <Badge variant="secondary" className="text-xs px-1 py-0 bg-[hsl(200,98%,39%)] text-white">
               Today
             </Badge>
           )}
         </div>
       </div>
 
-      {/* Rotation Info - Only show on start of week */}
-      {isStartOfWeek && isCurrentMonth && (
+      {/* Rotation Info - Show for weekdays in current month */}
+      {isCurrentMonth && day.day() >= 1 && day.day() <= 5 && (
         <motion.div
           initial={{ opacity: 0, y: 5 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ delay: (animationDelay / 1000) + 0.2 }}
-          className="space-y-1"
+          className="space-y-1 mt-1"
         >
-          {rotation.assignments.slice(0, 2).map((assignment, index) => (
+          {/* Show all assignments for weekdays */}
+          {rotation.assignments.map((assignment, index) => (
             <div
               key={assignment.role}
-              className="text-xs p-1 bg-[hsla(0,0%,100%,0.1)] rounded border border-[hsla(0,0%,100%,0.2)]"
+              className="text-xs p-1 bg-[hsla(0,0%,100%,0.08)] rounded border border-[hsla(0,0%,100%,0.15)]"
             >
-              <div className="text-[hsl(267,84%,81%)] font-medium truncate">
-                {assignment.role.replace('Threat Hunter PT2', 'TH PT2').replace('Threat Intel (WFH Week)', 'TI WFH')}
+              <div className="text-[hsl(200,98%,39%)] font-medium text-[10px] leading-tight">
+                {assignment.role.replace('Threat Hunter PT2', 'TH PT2').replace('Threat Intel', 'TI')}
               </div>
-              <div className="text-slate-300 truncate">
+              <div className="text-slate-300 text-[10px] leading-tight truncate">
                 {assignment.employee}
               </div>
             </div>
           ))}
-          
-          {rotation.assignments.length > 2 && (
-            <div className="text-xs text-slate-400 text-center">
-              +{rotation.assignments.length - 2} more
-            </div>
-          )}
 
           {/* Remote Period Indicator */}
-          {rotation.isRemotePeriod && (
+          {rotation.isRemotePeriod && day.day() === 1 && (
             <div className="flex items-center text-xs text-orange-400 mt-1">
               <AlertCircle className="w-3 h-3 mr-1" />
-              <span>Remote Period</span>
+              <span className="text-[10px]">Remote Period</span>
             </div>
           )}
         </motion.div>

@@ -13,7 +13,7 @@ const roleIcons = {
   "Threat Hunter": Search,
   "Threat Hunter PT2": UserCheck,
   "Tech Desk": Wrench,
-  "Threat Intel (WFH Week)": Brain,
+  "Threat Intel": Brain,
   "Remote": Globe,
 };
 
@@ -21,7 +21,7 @@ const roleColors = {
   "Threat Hunter": "from-blue-500 to-blue-700",
   "Threat Hunter PT2": "from-purple-500 to-purple-700", 
   "Tech Desk": "from-green-500 to-green-700",
-  "Threat Intel (WFH Week)": "from-orange-500 to-orange-700",
+  "Threat Intel": "from-orange-500 to-orange-700",
   "Remote": "from-indigo-500 to-indigo-700",
 };
 
@@ -59,7 +59,7 @@ export default function RoleCard({ assignment, delay = 0, onClick }: RoleCardPro
 
           {/* Employee Name */}
           <motion.p 
-            className="text-[hsl(267,84%,81%)] text-lg font-semibold mb-4"
+            className="text-[hsl(200,98%,39%)] text-lg font-semibold mb-4"
             whileHover={{ scale: 1.05 }}
           >
             {assignment.employee}

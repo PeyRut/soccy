@@ -71,7 +71,7 @@ export class RotationService {
         { role: "Threat Hunter", employee: rotation[0] },
         { role: "Threat Hunter PT2", employee: rotation[1] },
         { role: "Tech Desk", employee: rotation[2] },
-        { role: "Threat Intel (WFH Week)", employee: rotation[3] },
+        { role: "Threat Intel", employee: rotation[3] },
       ];
     }
 

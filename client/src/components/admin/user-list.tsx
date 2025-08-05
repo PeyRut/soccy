@@ -114,16 +114,16 @@ export default function UserList({ onEdit }: UserListProps) {
           <div className="glass-card rounded-lg overflow-hidden">
             {/* Table Header */}
             <div className="grid grid-cols-12 gap-4 p-4 border-b border-[hsla(0,0%,100%,0.1)] bg-[hsla(0,0%,100%,0.05)]">
-              <div className="col-span-4 text-sm font-semibold text-[hsl(267,84%,81%)]">
+              <div className="col-span-4 text-sm font-semibold text-[hsl(200,98%,39%)]">
                 User
               </div>
-              <div className="col-span-3 text-sm font-semibold text-[hsl(267,84%,81%)]">
+              <div className="col-span-3 text-sm font-semibold text-[hsl(200,98%,39%)]">
                 Role
               </div>
-              <div className="col-span-3 text-sm font-semibold text-[hsl(267,84%,81%)]">
+              <div className="col-span-3 text-sm font-semibold text-[hsl(200,98%,39%)]">
                 Created
               </div>
-              <div className="col-span-2 text-sm font-semibold text-[hsl(267,84%,81%)] text-right">
+              <div className="col-span-2 text-sm font-semibold text-[hsl(200,98%,39%)] text-right">
                 Actions
               </div>
             </div>
@@ -209,13 +209,13 @@ function UserRow({ user, index, currentUser, onEdit, onDelete, isDeleting }: Use
     >
       {/* User Info */}
       <div className="col-span-4 flex items-center space-x-3">
-        <div className="w-10 h-10 bg-gradient-to-br from-[hsl(267,84%,81%)] to-[hsl(267,70%,74%)] rounded-full flex items-center justify-center">
+        <div className="w-10 h-10 bg-gradient-to-br from-[hsl(200,98%,39%)] to-[hsl(200,85%,45%)] rounded-full flex items-center justify-center">
           <UserIcon className="w-5 h-5 text-white" />
         </div>
         <div>
           <p className="font-medium text-white">{user.username}</p>
           {isCurrentUser && (
-            <Badge variant="outline" className="text-xs text-[hsl(267,84%,81%)] border-[hsl(267,84%,81%)]">
+            <Badge variant="outline" className="text-xs text-[hsl(200,98%,39%)] border-[hsl(200,98%,39%)]">
               You
             </Badge>
           )}
@@ -227,7 +227,7 @@ function UserRow({ user, index, currentUser, onEdit, onDelete, isDeleting }: Use
         <Badge 
           variant={user.isAdmin ? "default" : "secondary"}
           className={user.isAdmin 
-            ? "bg-[hsl(267,84%,81%)] text-white" 
+            ? "bg-[hsl(200,98%,39%)] text-white" 
             : "bg-[hsla(0,0%,100%,0.1)] text-slate-300"
           }
         >
@@ -239,7 +239,7 @@ function UserRow({ user, index, currentUser, onEdit, onDelete, isDeleting }: Use
       {/* Created Date */}
       <div className="col-span-3 flex items-center">
         <p className="text-slate-400 text-sm">
-          {new Date(user.createdAt).toLocaleDateString()}
+          {new Date().toLocaleDateString()}
         </p>
       </div>
 
@@ -281,7 +281,7 @@ function UserCard({ user, index, currentUser, onEdit, onDelete, isDeleting }: Us
     >
       <div className="flex items-center justify-between">
         <div className="flex items-center space-x-3 flex-1">
-          <div className="w-10 h-10 bg-gradient-to-br from-[hsl(267,84%,81%)] to-[hsl(267,70%,74%)] rounded-full flex items-center justify-center">
+          <div className="w-10 h-10 bg-gradient-to-br from-[hsl(200,98%,39%)] to-[hsl(200,85%,45%)] rounded-full flex items-center justify-center">
             <UserIcon className="w-5 h-5 text-white" />
           </div>
           
@@ -289,7 +289,7 @@ function UserCard({ user, index, currentUser, onEdit, onDelete, isDeleting }: Us
             <div className="flex items-center space-x-2 mb-1">
               <p className="font-medium text-white truncate">{user.username}</p>
               {isCurrentUser && (
-                <Badge variant="outline" className="text-xs text-[hsl(267,84%,81%)] border-[hsl(267,84%,81%)]">
+                <Badge variant="outline" className="text-xs text-[hsl(200,98%,39%)] border-[hsl(200,98%,39%)]">
                   You
                 </Badge>
               )}
@@ -299,7 +299,7 @@ function UserCard({ user, index, currentUser, onEdit, onDelete, isDeleting }: Us
               <Badge 
                 variant={user.isAdmin ? "default" : "secondary"}
                 className={user.isAdmin 
-                  ? "bg-[hsl(267,84%,81%)] text-white text-xs" 
+                  ? "bg-[hsl(200,98%,39%)] text-white text-xs" 
                   : "bg-[hsla(0,0%,100%,0.1)] text-slate-300 text-xs"
                 }
               >
@@ -308,7 +308,7 @@ function UserCard({ user, index, currentUser, onEdit, onDelete, isDeleting }: Us
               </Badge>
               
               <span className="text-slate-400 text-xs">
-                {new Date(user.createdAt).toLocaleDateString()}
+                {new Date().toLocaleDateString()}
               </span>
             </div>
           </div>

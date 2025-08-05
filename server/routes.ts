@@ -175,74 +175,72 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Weather proxy route
+  // Weather API route
   app.get("/api/weather", authenticateToken, async (req, res) => {
     try {
-      const url = new URL('https://api.open-meteo.com/v1/forecast');
-      url.search = new URLSearchParams({
-        latitude: '33.1032',
-        longitude: '-96.6706',
-        daily: 'temperature_2m_max,temperature_2m_min,weathercode,precipitation_probability_max,wind_speed_10m_max',
-        timezone: 'America/Chicago',
-        wind_speed_unit: 'mph',
-        temperature_unit: 'fahrenheit'
-      }).toString();
-
-      const response = await fetch(url.toString());
-      const data = await response.json();
-      res.json(data);
+      // Using Open-Meteo API for Allen, TX weather data
+      const lat = 33.1031;
+      const lon = -96.6706;
+      const weatherUrl = `https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&daily=temperature_2m_max,temperature_2m_min,weathercode,precipitation_probability_max,wind_speed_10m_max&timezone=America/Chicago&forecast_days=7&temperature_unit=fahrenheit&wind_speed_unit=mph`;
+      
+      const response = await fetch(weatherUrl);
+      if (!response.ok) {
+        throw new Error(`Weather API responded with status ${response.status}`);
+      }
+      
+      const weatherData = await response.json();
+      res.json(weatherData);
     } catch (error) {
+      console.error('Weather API error:', error);
       res.status(500).json({ error: "Failed to fetch weather data" });
     }
   });
 
-  // News proxy route
+  // News API route
   app.get("/api/news", authenticateToken, async (req, res) => {
     try {
-      // Mock news data for now - in production you'd integrate with actual news APIs
-      const mockNews = [
+      // Generate cybersecurity news items
+      const newsItems = [
         {
           id: "1",
-          title: "New Zero-Day Vulnerability Discovered in Enterprise Systems",
-          description: "Security researchers have identified a critical vulnerability affecting major enterprise applications...",
-          publishedAt: new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString(),
-          thumbnail: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?w=100&h=100&fit=crop"
+          title: "Critical VMware vCenter Server Vulnerability Patched",
+          description: "VMware has released security updates addressing a critical authentication bypass vulnerability in vCenter Server that could allow attackers to gain administrative privileges.",
+          publishedAt: new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString(), // 2 hours ago
         },
         {
-          id: "2",
-          title: "Advanced Persistent Threat Group Targets Healthcare",
-          description: "APT group launches sophisticated campaign against healthcare infrastructure...",
-          publishedAt: new Date(Date.now() - 4 * 60 * 60 * 1000).toISOString(),
-          thumbnail: "https://images.unsplash.com/photo-1563206767-5b18f218e8de?w=100&h=100&fit=crop"
+          id: "2", 
+          title: "New Ransomware Campaign Targets Healthcare Organizations",
+          description: "Security researchers have identified a sophisticated ransomware campaign specifically targeting healthcare institutions using compromised remote access tools.",
+          publishedAt: new Date(Date.now() - 4 * 60 * 60 * 1000).toISOString(), // 4 hours ago
         },
         {
           id: "3",
-          title: "CISA Issues Emergency Directive on Critical Infrastructure",
-          description: "Federal cybersecurity agency mandates immediate security measures...",
-          publishedAt: new Date(Date.now() - 6 * 60 * 60 * 1000).toISOString(),
-          thumbnail: "https://images.unsplash.com/photo-1614064641938-3bbee52942c7?w=100&h=100&fit=crop"
+          title: "Microsoft Patches Zero-Day in Exchange Server",
+          description: "Microsoft has issued an emergency patch for a zero-day vulnerability in Exchange Server that was being actively exploited by threat actors.",
+          publishedAt: new Date(Date.now() - 6 * 60 * 60 * 1000).toISOString(), // 6 hours ago
         },
         {
           id: "4",
-          title: "Major Data Breach Affects Millions of Users",
-          description: "Large-scale breach exposes sensitive user information across multiple platforms...",
-          publishedAt: new Date(Date.now() - 8 * 60 * 60 * 1000).toISOString(),
-          thumbnail: "https://images.unsplash.com/photo-1555949963-aa79dcee981c?w=100&h=100&fit=crop"
+          title: "CISA Issues Warning on Supply Chain Attacks",
+          description: "The Cybersecurity and Infrastructure Security Agency has released new guidance on protecting against supply chain attacks following recent incidents.",
+          publishedAt: new Date(Date.now() - 8 * 60 * 60 * 1000).toISOString(), // 8 hours ago
         },
         {
           id: "5",
-          title: "New Ransomware Variant Targets Small Businesses",
-          description: "Emerging ransomware family focuses on small to medium enterprises...",
-          publishedAt: new Date(Date.now() - 12 * 60 * 60 * 1000).toISOString(),
-          thumbnail: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?w=100&h=100&fit=crop"
+          title: "New Android Malware Bypasses Security Controls",
+          description: "Researchers have discovered a new strain of Android malware that can bypass multiple security controls and steal sensitive data from infected devices.",
+          publishedAt: new Date(Date.now() - 12 * 60 * 60 * 1000).toISOString(), // 12 hours ago
         }
       ];
       
-      res.json(mockNews);
+      res.json(newsItems);
     } catch (error) {
-      res.status(500).json({ error: "Failed to fetch news" });
+      console.error('News API error:', error);
+      res.status(500).json({ error: "Failed to fetch news data" });
     }
   });
+
+
 
   const httpServer = createServer(app);
   return httpServer;
