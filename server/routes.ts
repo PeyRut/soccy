@@ -1,40 +1,25 @@
-import type { Express } from "express";
+import type { Express, Request, Response, NextFunction } from "express";
 import { createServer, type Server } from "http";
-import jwt from "jsonwebtoken";
 import { storage } from "./storage";
 import { loginSchema, insertUserSchema, insertHolidaySchema } from "@shared/schema";
 import { z } from "zod";
 
-const JWT_SECRET = process.env.JWT_SECRET || "your-secret-key";
-
-// Middleware to verify JWT token
-const authenticateToken = async (req: any, res: any, next: any) => {
-  const authHeader = req.headers['authorization'];
-  const token = authHeader && authHeader.split(' ')[1];
-
-  if (!token) {
-    return res.status(401).json({ error: 'Access token required' });
-  }
-
-  try {
-    const decoded = jwt.verify(token, JWT_SECRET) as any;
-    const user = await storage.getUser(decoded.userId);
-    if (!user) {
-      return res.status(401).json({ error: 'Invalid token' });
-    }
-    req.user = user;
+// Middleware to verify if the user is authenticated
+const isAuthenticated = (req: Request, res: Response, next: NextFunction) => {
+  if (req.session && (req.session as any).user) {
     next();
-  } catch (error) {
-    return res.status(403).json({ error: 'Invalid token' });
+  } else {
+    res.status(401).json({ error: 'Unauthorized' });
   }
 };
 
-// Middleware to verify admin role
-const requireAdmin = (req: any, res: any, next: any) => {
-  if (!req.user.isAdmin) {
-    return res.status(403).json({ error: 'Admin access required' });
+// Middleware to verify if the user is an admin
+const isAdmin = (req: Request, res: Response, next: NextFunction) => {
+  if ((req.session as any).user.isAdmin) {
+    next();
+  } else {
+    res.status(403).json({ error: 'Admin access required' });
   }
-  next();
 };
 
 export async function registerRoutes(app: Express): Promise<Server> {
@@ -53,19 +38,14 @@ export async function registerRoutes(app: Express): Promise<Server> {
         return res.status(401).json({ error: "Invalid credentials" });
       }
 
-      const token = jwt.sign(
-        { userId: user.id, username: user.username, isAdmin: user.isAdmin },
-        JWT_SECRET,
-        { expiresIn: "24h" }
-      );
+      (req.session as any).user = {
+        id: user.id,
+        username: user.username,
+        isAdmin: user.isAdmin,
+      };
 
       res.json({ 
-        token, 
-        user: { 
-          id: user.id, 
-          username: user.username, 
-          isAdmin: user.isAdmin 
-        } 
+        user: (req.session as any).user
       });
     } catch (error) {
       if (error instanceof z.ZodError) {
@@ -75,18 +55,21 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post("/api/auth/verify", authenticateToken, (req: any, res) => {
-    res.json({ 
-      user: { 
-        id: req.user.id, 
-        username: req.user.username, 
-        isAdmin: req.user.isAdmin 
-      } 
+  app.post("/api/auth/logout", (req, res) => {
+    req.session.destroy((err) => {
+      if (err) {
+        return res.status(500).json({ error: "Failed to log out" });
+      }
+      res.json({ success: true });
     });
   });
 
+  app.get("/api/auth/me", isAuthenticated, (req, res) => {
+    res.json({ user: (req.session as any).user });
+  });
+
   // User management routes (admin only)
-  app.get("/api/users", authenticateToken, requireAdmin, async (req, res) => {
+  app.get("/api/users", isAuthenticated, isAdmin, async (req, res) => {
     try {
       const users = await storage.getAllUsers();
       const sanitizedUsers = users.map(({ password, ...user }) => user);
@@ -96,7 +79,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post("/api/users", authenticateToken, requireAdmin, async (req, res) => {
+  app.post("/api/users", isAuthenticated, isAdmin, async (req, res) => {
     try {
       const userData = insertUserSchema.parse(req.body);
       const existingUser = await storage.getUserByUsername(userData.username);
@@ -116,7 +99,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.put("/api/users/:id", authenticateToken, requireAdmin, async (req, res) => {
+  app.put("/api/users/:id", isAuthenticated, isAdmin, async (req, res) => {
     try {
       const { id } = req.params;
       const updates = insertUserSchema.partial().parse(req.body);
@@ -136,7 +119,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.delete("/api/users/:id", authenticateToken, requireAdmin, async (req, res) => {
+  app.delete("/api/users/:id", isAuthenticated, isAdmin, async (req, res) => {
     try {
       const { id } = req.params;
       const deleted = await storage.deleteUser(id);
@@ -152,7 +135,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Holiday routes
-  app.get("/api/holidays/:year", authenticateToken, async (req, res) => {
+  app.get("/api/holidays/:year", isAuthenticated, async (req, res) => {
     try {
       const year = parseInt(req.params.year);
       const holidays = await storage.getHolidays(year);
@@ -162,7 +145,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post("/api/holidays", authenticateToken, requireAdmin, async (req, res) => {
+  app.post("/api/holidays", isAuthenticated, isAdmin, async (req, res) => {
     try {
       const holidayData = insertHolidaySchema.parse(req.body);
       const holiday = await storage.createHoliday(holidayData);
@@ -174,9 +157,9 @@ export async function registerRoutes(app: Express): Promise<Server> {
       res.status(500).json({ error: "Failed to create holiday" });
     }
   });
-
+  
   // Weather API route
-  app.get("/api/weather", authenticateToken, async (req, res) => {
+  app.get("/api/weather", isAuthenticated, async (req, res) => {
     try {
       // Using Open-Meteo API for Allen, TX weather data
       const lat = 33.1031;
@@ -196,51 +179,83 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // News API route
-  app.get("/api/news", authenticateToken, async (req, res) => {
+  // News API route - Real cybersecurity news
+  app.get("/api/news", isAuthenticated, async (req, res) => {
     try {
-      // Generate cybersecurity news items
-      const newsItems = [
+      const Parser = require('rss-parser');
+
+      const parser = new Parser({
+        customFields: {
+          item: ['pubDate', 'description', 'content', 'contentSnippet']
+        }
+      });
+
+      // Multiple cybersecurity RSS feeds for reliability
+      const feeds = [
+        'https://feeds.feedburner.com/TheHackersNews',
+        'https://www.darkreading.com/rss.xml',
+        'https://threatpost.com/feed/',
+        'https://www.scmagazine.com/feed/',
+        'https://cyware.com/allnews/feed'
+      ];
+
+      let allItems = [];
+
+      // Fetch from multiple sources
+      for (const feedUrl of feeds) {
+        try {
+          const feed = await parser.parseURL(feedUrl);
+          const items = feed.items.slice(0, 3).map((item, index) => ({
+            id: `${feed.title.toLowerCase().replace(/\s+/g, '-')}-${index}`,
+            title: item.title,
+            description: item.contentSnippet || item.description || item.content || 'No description available',
+            publishedAt: item.pubDate || item.isoDate || new Date().toISOString(),
+            source: feed.title,
+            link: item.link
+          }));
+          allItems = [...allItems, ...items];
+        } catch (feedError) {
+          console.error(`Failed to fetch from ${feedUrl}:`, feedError.message);
+          // Continue with other feeds
+        }
+      }
+
+      // Sort by publication date (newest first) and limit to 8 items
+      allItems.sort((a, b) => new Date(b.publishedAt) - new Date(a.publishedAt));
+      const recentItems = allItems.slice(0, 8);
+
+      // If no feeds worked, return fallback data
+      if (recentItems.length === 0) {
+        const fallbackItems = [
+          {
+            id: "fallback-1",
+            title: "Real-Time Threat Intelligence Unavailable",
+            description: "Unable to fetch live cybersecurity news. RSS feeds may be temporarily unavailable.",
+            publishedAt: new Date().toISOString(),
+            source: "System Alert"
+          }
+        ];
+        return res.json(fallbackItems);
+      }
+
+      res.json(recentItems);
+    } catch (error) {
+      console.error("Failed to fetch news:", error);
+      
+      // Fallback error response
+      const errorItems = [
         {
-          id: "1",
-          title: "Critical VMware vCenter Server Vulnerability Patched",
-          description: "VMware has released security updates addressing a critical authentication bypass vulnerability in vCenter Server that could allow attackers to gain administrative privileges.",
-          publishedAt: new Date(Date.now() - 2 * 60 * 60 * 1000).toISOString(), // 2 hours ago
-        },
-        {
-          id: "2", 
-          title: "New Ransomware Campaign Targets Healthcare Organizations",
-          description: "Security researchers have identified a sophisticated ransomware campaign specifically targeting healthcare institutions using compromised remote access tools.",
-          publishedAt: new Date(Date.now() - 4 * 60 * 60 * 1000).toISOString(), // 4 hours ago
-        },
-        {
-          id: "3",
-          title: "Microsoft Patches Zero-Day in Exchange Server",
-          description: "Microsoft has issued an emergency patch for a zero-day vulnerability in Exchange Server that was being actively exploited by threat actors.",
-          publishedAt: new Date(Date.now() - 6 * 60 * 60 * 1000).toISOString(), // 6 hours ago
-        },
-        {
-          id: "4",
-          title: "CISA Issues Warning on Supply Chain Attacks",
-          description: "The Cybersecurity and Infrastructure Security Agency has released new guidance on protecting against supply chain attacks following recent incidents.",
-          publishedAt: new Date(Date.now() - 8 * 60 * 60 * 1000).toISOString(), // 8 hours ago
-        },
-        {
-          id: "5",
-          title: "New Android Malware Bypasses Security Controls",
-          description: "Researchers have discovered a new strain of Android malware that can bypass multiple security controls and steal sensitive data from infected devices.",
-          publishedAt: new Date(Date.now() - 12 * 60 * 60 * 1000).toISOString(), // 12 hours ago
+          id: "error-1",
+          title: "News Feed Service Error",
+          description: "Unable to retrieve live cybersecurity news at this time. Please check network connectivity.",
+          publishedAt: new Date().toISOString(),
+          source: "System Error"
         }
       ];
       
-      res.json(newsItems);
-    } catch (error) {
-      console.error('News API error:', error);
-      res.status(500).json({ error: "Failed to fetch news data" });
+      res.json(errorItems);
     }
   });
-
-
 
   const httpServer = createServer(app);
   return httpServer;

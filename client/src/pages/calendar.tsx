@@ -45,7 +45,7 @@ export default function Calendar() {
             transition={{ duration: 0.6, ease: "easeOut" }}
             className="text-center mb-8"
           >
-            <h1 className="text-responsive-xl font-bold text-white mb-4 bg-gradient-to-r from-[hsl(267,84%,81%)] to-[hsl(258,90%,66%)] bg-clip-text text-transparent">
+            <h1 className="text-responsive-xl font-bold text-white mb-4 bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
               Rotation Calendar
             </h1>
             <p className="text-slate-300 text-responsive-base">
@@ -64,7 +64,7 @@ export default function Calendar() {
                 <div className="flex items-center justify-between">
                   <Button
                     onClick={goToPreviousMonth}
-                    className="btn-primary"
+                    className="bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600 text-white font-bold py-2 px-4 rounded-md shadow-lg hover:shadow-cyan-500/50 transition-all duration-300"
                     size="sm"
                   >
                     <ChevronLeft className="w-4 h-4 mr-2" />
@@ -76,7 +76,7 @@ export default function Calendar() {
                       <CalendarIcon className="w-4 h-4 mr-2" />
                       {isCurrentMonth ? 'Current Month' : 'Selected Month'}
                     </div>
-                    <h2 className="text-[hsl(267,84%,81%)] text-xl font-semibold">
+                    <h2 className="text-cyan-400 text-xl font-semibold">
                       {currentDate.format('MMMM YYYY')}
                     </h2>
                   </div>
@@ -94,7 +94,7 @@ export default function Calendar() {
                     )}
                     <Button
                       onClick={goToNextMonth}
-                      className="btn-primary"
+                      className="bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600 text-white font-bold py-2 px-4 rounded-md shadow-lg hover:shadow-cyan-500/50 transition-all duration-300"
                       size="sm"
                     >
                       Next

@@ -12,44 +12,29 @@ export interface User {
 }
 
 export interface AuthResponse {
-  token: string;
   user: User;
 }
 
 export class AuthService {
-  private static readonly TOKEN_KEY = 'soc_auth_token';
-
-  static getToken(): string | null {
-    return localStorage.getItem(this.TOKEN_KEY);
-  }
-
-  static setToken(token: string): void {
-    localStorage.setItem(this.TOKEN_KEY, token);
-  }
-
-  static removeToken(): void {
-    localStorage.removeItem(this.TOKEN_KEY);
-  }
-
   static async login(credentials: LoginCredentials): Promise<AuthResponse> {
     const response = await apiRequest('POST', '/api/auth/login', credentials);
-    const data = await response.json();
-    
-    this.setToken(data.token);
-    return data;
-  }
-
-  static async verify(): Promise<{ user: User }> {
-    const response = await apiRequest('POST', '/api/auth/verify');
     return response.json();
   }
 
-  static logout(): void {
-    this.removeToken();
+  static async logout(): Promise<void> {
+    await apiRequest('POST', '/api/auth/logout');
     window.location.href = '/login';
   }
 
-  static isAuthenticated(): boolean {
-    return !!this.getToken();
+  static async me(): Promise<{ user: User | null }> {
+    try {
+      const response = await apiRequest('GET', '/api/auth/me');
+      if (response.ok) {
+        return await response.json();
+      }
+      return { user: null };
+    } catch (error) {
+      return { user: null };
+    }
   }
 }

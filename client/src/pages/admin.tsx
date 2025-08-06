@@ -63,7 +63,7 @@ export default function Admin() {
             transition={{ duration: 0.6, ease: "easeOut" }}
             className="text-center mb-8"
           >
-            <h1 className="text-responsive-xl font-bold text-white mb-4 bg-gradient-to-r from-[hsl(267,84%,81%)] to-[hsl(258,90%,66%)] bg-clip-text text-transparent">
+            <h1 className="text-responsive-xl font-bold text-white mb-4 bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
               Administration Panel
             </h1>
             <p className="text-slate-300 text-responsive-base">
@@ -81,10 +81,10 @@ export default function Admin() {
               <CardHeader>
                 <div className="flex items-center justify-between">
                   <CardTitle className="text-2xl font-bold text-white flex items-center">
-                    <Users className="w-6 h-6 mr-2 text-[hsl(267,84%,81%)]" />
+                    <Users className="w-6 h-6 mr-2 text-cyan-400" />
                     User Management
                   </CardTitle>
-                  <Button onClick={handleAddUser} className="btn-primary">
+                  <Button onClick={handleAddUser} className="bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600 text-white font-bold py-2 px-4 rounded-md shadow-lg hover:shadow-cyan-500/50 transition-all duration-300">
                     <UserPlus className="w-4 h-4 mr-2" />
                     Add User
                   </Button>

@@ -32,7 +32,7 @@ export default function WeekSelector({ className }: WeekSelectorProps) {
               <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
                 <Button
                   onClick={goToPreviousWeek}
-                  className="btn-primary"
+                  className="bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600 text-white border-0 shadow-lg shadow-cyan-500/30 hover:shadow-cyan-500/50 transition-all duration-300"
                   size="sm"
                 >
                   <ChevronLeft className="w-4 h-4 mr-2" />
@@ -43,7 +43,7 @@ export default function WeekSelector({ className }: WeekSelectorProps) {
               <motion.div whileHover={{ scale: 1.05 }} whileTap={{ scale: 0.95 }}>
                 <Button
                   onClick={goToNextWeek}
-                  className="btn-primary"
+                  className="bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600 text-white border-0 shadow-lg shadow-cyan-500/30 hover:shadow-cyan-500/50 transition-all duration-300"
                   size="sm"
                 >
                   Next Week
@@ -67,7 +67,7 @@ export default function WeekSelector({ className }: WeekSelectorProps) {
                 key={weekRange}
                 initial={{ opacity: 0, y: 10 }}
                 animate={{ opacity: 1, y: 0 }}
-                className="text-[hsl(267,84%,81%)] text-lg font-semibold"
+                className="text-cyan-400 text-lg font-semibold"
               >
                 {weekRange}
               </motion.p>

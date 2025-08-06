@@ -13,27 +13,27 @@
   --card-foreground: hsl(0, 0%, 98%);
   --border: hsl(240, 3.7%, 15.9%);
   --input: hsl(240, 3.7%, 15.9%);
-  --primary: hsl(200, 98%, 39%);
+  --primary: hsl(189, 100%, 50%);
   --primary-foreground: hsl(0, 0%, 98%);
   --secondary: hsl(240, 3.7%, 15.9%);
   --secondary-foreground: hsl(0, 0%, 98%);
-  --accent: hsl(200, 98%, 39%);
+  --accent: hsl(189, 100%, 50%);
   --accent-foreground: hsl(0, 0%, 98%);
   --destructive: hsl(0, 62.8%, 30.6%);
   --destructive-foreground: hsl(0, 0%, 98%);
-  --ring: hsl(200, 98%, 39%);
+  --ring: hsl(189, 100%, 50%);
   --radius: 0.75rem;
 
-  /* Custom SOC Dashboard Variables */
+  /* Custom SOC Dashboard Variables - Unified Cyan Theme */
   --primary-900: hsl(240, 73%, 7%);
   --primary-800: hsl(241, 42%, 11%);
   --primary-700: hsl(241, 39%, 14%);
-  --accent-500: hsl(200, 98%, 39%);
-  --accent-600: hsl(200, 85%, 45%);
-  --accent-700: hsl(200, 75%, 55%);
+  --accent-500: hsl(189, 100%, 50%);
+  --accent-600: hsl(196, 100%, 47%);
+  --accent-700: hsl(203, 100%, 44%);
   --glass-light: hsla(0, 0%, 100%, 0.1);
   --glass-medium: hsla(0, 0%, 100%, 0.15);
-  --glass-backdrop: hsla(200, 50%, 25%, 0.9);
+  --glass-backdrop: hsla(189, 50%, 25%, 0.9);
 }
 
 @layer base {
@@ -58,7 +58,7 @@
   }
 
   .glass-nav {
-    @apply bg-[hsla(26,26%,46%,0.9)] backdrop-blur-xl border-b border-[hsla(0,0%,100%,0.1)];
+    @apply bg-[hsla(240,50%,15%,0.9)] backdrop-blur-xl border-b border-[hsla(189,100%,50%,0.3)];
   }
 
   .premium-shadow {

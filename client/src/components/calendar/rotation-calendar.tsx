@@ -6,33 +6,45 @@ import { Badge } from '@/components/ui/badge';
 import { RotationService } from '../../lib/rotation';
 import { COMPANY_HOLIDAYS } from '../../lib/constants';
 
+// Configure moment to start week on Monday
+moment.updateLocale('en', {
+  week: {
+    dow: 1, // Monday is the first day of the week
+  },
+});
+
 interface RotationCalendarProps {
   currentDate: Moment;
 }
 
 export default function RotationCalendar({ currentDate }: RotationCalendarProps) {
-  // Generate calendar days
+  // Generate calendar days for work week (Monday-Friday only)
   const startOfMonth = currentDate.clone().startOf('month');
   const endOfMonth = currentDate.clone().endOf('month');
-  const startOfCalendar = startOfMonth.clone().startOf('week');
-  const endOfCalendar = endOfMonth.clone().endOf('week');
+  
+  // Get the first Monday of the month or before
+  const startOfCalendar = startOfMonth.clone().startOf('isoWeek');
+  // Get the last Friday of the month or after
+  const endOfCalendar = endOfMonth.clone().endOf('isoWeek').subtract(2, 'days'); // Remove Sat/Sun
 
   const calendarDays: Moment[] = [];
   const current = startOfCalendar.clone();
 
   while (current.isSameOrBefore(endOfCalendar, 'day')) {
-    calendarDays.push(current.clone());
+    // Only add weekdays (Monday = 1, Friday = 5)
+    if (current.isoWeekday() <= 5) {
+      calendarDays.push(current.clone());
+    }
     current.add(1, 'day');
   }
 
-  // Group days by weeks
+  // Group days by weeks (5 days per week)
   const weeks: Moment[][] = [];
-  for (let i = 0; i < calendarDays.length; i += 7) {
-    weeks.push(calendarDays.slice(i, i + 7));
+  for (let i = 0; i < calendarDays.length; i += 5) {
+    weeks.push(calendarDays.slice(i, i + 5));
   }
 
   const today = moment();
-  const isCurrentMonth = currentDate.isSame(today, 'month');
 
   return (
     <Card className="glass-card premium-shadow">
@@ -44,9 +56,9 @@ export default function RotationCalendar({ currentDate }: RotationCalendarProps)
       </CardHeader>
 
       <CardContent className="p-0">
-        {/* Calendar Header */}
-        <div className="grid grid-cols-7 border-b border-[hsla(0,0%,100%,0.1)]">
-          {['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'].map((day) => (
+        {/* Calendar Header - Monday to Friday */}
+        <div className="grid grid-cols-5 border-b border-[hsla(0,0%,100%,0.1)]">
+          {['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'].map((day) => (
             <div
               key={day}
               className="p-4 text-center font-semibold text-[hsl(200,98%,39%)] border-r border-[hsla(0,0%,100%,0.1)] last:border-r-0"
@@ -59,7 +71,7 @@ export default function RotationCalendar({ currentDate }: RotationCalendarProps)
         {/* Calendar Body */}
         <div className="min-h-[600px]">
           {weeks.map((week, weekIndex) => (
-            <div key={weekIndex} className="grid grid-cols-7 border-b border-[hsla(0,0%,100%,0.1)] last:border-b-0">
+            <div key={weekIndex} className="grid grid-cols-5 border-b border-[hsla(0,0%,100%,0.1)] last:border-b-0">
               {week.map((day, dayIndex) => (
                 <CalendarDay
                   key={day.format('YYYY-MM-DD')}
@@ -68,6 +80,10 @@ export default function RotationCalendar({ currentDate }: RotationCalendarProps)
                   isToday={day.isSame(today, 'day')}
                   animationDelay={weekIndex * 100 + dayIndex * 50}
                 />
+              ))}
+              {/* Fill empty cells if week is incomplete */}
+              {week.length < 5 && Array.from({ length: 5 - week.length }).map((_, emptyIndex) => (
+                <div key={`empty-${emptyIndex}`} className="min-h-40 border-r border-[hsla(0,0%,100%,0.1)] last:border-r-0" />
               ))}
             </div>
           ))}
@@ -86,8 +102,6 @@ interface CalendarDayProps {
 
 function CalendarDay({ day, isCurrentMonth, isToday, animationDelay }: CalendarDayProps) {
   const rotation = RotationService.getRotationForDate(day);
-  const dayStart = day.clone().startOf('isoWeek');
-  const isStartOfWeek = day.isSame(dayStart, 'day');
   
   // Check if it's a holiday
   const dateKey = day.format('MM-DD');
@@ -134,7 +148,7 @@ function CalendarDay({ day, isCurrentMonth, isToday, animationDelay }: CalendarD
       </div>
 
       {/* Rotation Info - Show for weekdays in current month */}
-      {isCurrentMonth && day.day() >= 1 && day.day() <= 5 && (
+      {isCurrentMonth && (
         <motion.div
           initial={{ opacity: 0, y: 5 }}
           animate={{ opacity: 1, y: 0 }}
@@ -157,7 +171,7 @@ function CalendarDay({ day, isCurrentMonth, isToday, animationDelay }: CalendarD
           ))}
 
           {/* Remote Period Indicator */}
-          {rotation.isRemotePeriod && day.day() === 1 && (
+          {rotation.isRemotePeriod && day.isoWeekday() === 1 && (
             <div className="flex items-center text-xs text-orange-400 mt-1">
               <AlertCircle className="w-3 h-3 mr-1" />
               <span className="text-[10px]">Remote Period</span>

@@ -20,27 +20,26 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const { toast } = useToast();
   const queryClient = useQueryClient();
 
-  // Verify existing token on app load
   const { data: authData, isLoading } = useQuery({
-    queryKey: ['/api/auth/verify'],
-    enabled: AuthService.isAuthenticated(),
+    queryKey: ['/api/auth/me'],
+    queryFn: AuthService.me,
     retry: false,
     staleTime: Infinity,
   });
 
-  // Update user state when auth data changes
   useEffect(() => {
     if (authData?.user) {
       setUser(authData.user);
+    } else {
+      setUser(null);
     }
   }, [authData]);
 
-  // Login mutation
   const loginMutation = useMutation({
     mutationFn: (credentials: LoginCredentials) => AuthService.login(credentials),
     onSuccess: (data) => {
       setUser(data.user);
-      queryClient.setQueryData(['/api/auth/verify'], { user: data.user });
+      queryClient.setQueryData(['/api/auth/me'], { user: data.user });
       setLocation('/dashboard');
       toast({
         title: "Welcome back!",
@@ -70,15 +69,7 @@ export function AuthProvider({ children }: { children: ReactNode }) {
       description: "You have been successfully logged out.",
     });
   };
-
-  // Redirect to login if not authenticated
-  useEffect(() => {
-    const currentPath = window.location.pathname;
-    if (!isLoading && !user && currentPath !== '/login') {
-      setLocation('/login');
-    }
-  }, [user, isLoading, setLocation]);
-
+  
   const value: AuthContextType = {
     user,
     isAuthenticated: !!user,

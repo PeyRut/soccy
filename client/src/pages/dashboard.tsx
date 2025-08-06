@@ -42,34 +42,35 @@ export default function Dashboard() {
   const nextHoliday = upcomingHolidays[0];
 
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="h-screen flex flex-col overflow-hidden bg-gradient-to-br from-gray-900 via-slate-800 to-gray-900">
       <Navbar />
 
-      {/* Main Content */}
-      <main className="flex-1 pt-24 pb-12 px-6">
-        <div className="max-w-7xl mx-auto">
+      {/* Main Content - Fixed height to fit screen */}
+      <main className="flex-1 pt-20 pb-4 px-6 overflow-hidden">
+        <div className="max-w-7xl mx-auto h-full flex flex-col">
           
-          {/* Header Section */}
+          {/* Compact Header Section */}
           <motion.div
             initial={{ opacity: 0, y: -20 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6, ease: "easeOut" }}
-            className="text-center mb-12"
+            className="text-center mb-6"
           >
             <motion.h1 
-              className="text-responsive-xl font-bold text-white mb-4 bg-gradient-to-r from-[hsl(267,84%,81%)] to-[hsl(258,90%,66%)] bg-clip-text text-transparent"
+              className="text-4xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 via-blue-500 to-teal-400 mb-2"
               whileHover={{ scale: 1.02 }}
+              transition={{ duration: 0.3 }}
             >
               {APP_CONFIG.APP_TITLE}
             </motion.h1>
             
-            <div className="space-y-2">
+            <div className="space-y-1">
               {rotation && (
                 <motion.p 
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ delay: 0.2 }}
-                  className="text-responsive-lg text-slate-300"
+                  className="text-lg text-slate-300"
                 >
                   Week {rotation.weekNumber}: {rotation.startDate.format('MMMM D')} - {rotation.endDate.format('MMMM D, YYYY')}
                 </motion.p>
@@ -80,7 +81,7 @@ export default function Dashboard() {
                   initial={{ opacity: 0 }}
                   animate={{ opacity: 1 }}
                   transition={{ delay: 0.3 }}
-                  className="flex items-center justify-center text-[hsl(267,84%,81%)] font-medium text-responsive-base"
+                  className="flex items-center justify-center text-cyan-400 font-medium text-sm"
                 >
                   <AlertTriangle className="w-4 h-4 mr-2" />
                   Next Holiday: {nextHoliday.name} on {nextHoliday.date.format('MMMM D, YYYY')}
@@ -89,53 +90,73 @@ export default function Dashboard() {
             </div>
           </motion.div>
 
-          {/* Week Selector */}
-          <WeekSelector className="mb-12" />
+          {/* Week Selector - Compact */}
+          <div className="mb-6">
+            <WeekSelector className="" />
+          </div>
 
-          <div className="grid grid-cols-1 lg:grid-cols-4 gap-8">
+          {/* Main Content Grid - Optimized for screen fit */}
+          <div className="flex-1 grid grid-cols-1 lg:grid-cols-4 gap-6 overflow-hidden">
             
             {/* Left Section - Role Cards and Weather */}
-            <div className="lg:col-span-3 space-y-8">
+            <div className="lg:col-span-3 flex flex-col space-y-6 overflow-hidden">
               
-              {/* Role Cards */}
-              <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
-                {loading ? (
-                  // Loading skeletons
-                  Array.from({ length: 4 }).map((_, i) => (
-                    <div key={i} className="glass-card rounded-2xl p-6 h-[200px] skeleton" />
-                  ))
-                ) : rotation ? (
-                  rotation.assignments.map((assignment, index) => (
-                    <RoleCard
-                      key={`${assignment.role}-${assignment.employee}`}
-                      assignment={assignment}
-                      delay={parseInt(Object.values(ANIMATION_DELAYS)[index] || "0ms")}
-                      onClick={() => {
-                        // TODO: Show employee details modal
-                        console.log(`More details about ${assignment.employee} in ${assignment.role}`);
-                      }}
-                    />
-                  ))
-                ) : (
-                  <div className="col-span-full text-center text-slate-400">
-                    Failed to load rotation data
-                  </div>
-                )}
-              </div>
+              {/* Role Cards - Compact */}
+              <motion.div
+                initial={{ opacity: 0 }}
+                animate={{ opacity: 1 }}
+                transition={{ delay: 0.4 }}
+                className="flex-shrink-0"
+              >
+                <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4">
+                  {loading ? (
+                    // Loading skeletons
+                    Array.from({ length: 4 }).map((_, i) => (
+                      <motion.div
+                        key={i}
+                        initial={{ opacity: 0, scale: 0.9 }}
+                        animate={{ opacity: 1, scale: 1 }}
+                        transition={{ delay: i * 0.1 }}
+                        className="glass-card rounded-2xl p-4 h-[160px] bg-gradient-to-br from-slate-800/30 to-slate-700/20 animate-pulse"
+                      />
+                    ))
+                  ) : rotation ? (
+                    rotation.assignments.map((assignment, index) => (
+                      <RoleCard
+                        key={`${assignment.role}-${assignment.employee}`}
+                        assignment={assignment}
+                        delay={parseInt(Object.values(ANIMATION_DELAYS)[index] || "0ms")}
+                        onClick={() => {
+                          console.log(`More details about ${assignment.employee} in ${assignment.role}`);
+                        }}
+                      />
+                    ))
+                  ) : (
+                    <div className="col-span-full text-center text-slate-400 py-8">
+                      <p>Failed to load rotation data</p>
+                    </div>
+                  )}
+                </div>
+              </motion.div>
 
-              {/* Weather Overview */}
-              <WeatherOverview />
+              {/* Weather Overview - Compact */}
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ delay: 0.6 }}
+                className="flex-1 min-h-0"
+              >
+                <WeatherOverview />
+              </motion.div>
             </div>
 
             {/* Right Section - News Feed */}
-            <div className="lg:col-span-1">
+            <div className="lg:col-span-1 overflow-hidden">
               <NewsFeed />
             </div>
           </div>
         </div>
       </main>
-
-      <Footer />
     </div>
   );
 }

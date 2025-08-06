@@ -63,7 +63,7 @@ export default function Navbar() {
             whileHover={{ scale: 1.05 }}
             className="flex items-center space-x-4 cursor-pointer"
           >
-            <div className="w-10 h-10 bg-gradient-to-br from-[hsl(200,98%,39%)] to-[hsl(200,85%,45%)] rounded-lg flex items-center justify-center weather-icon-glow">
+            <div className="w-10 h-10 bg-gradient-to-br from-cyan-400 to-cyan-600 rounded-lg flex items-center justify-center shadow-lg shadow-cyan-500/30">
               <Shield className="w-5 h-5 text-white" />
             </div>
             <div className="hidden sm:block">
@@ -84,8 +84,8 @@ export default function Navbar() {
                   size="sm"
                   className={`btn-secondary ${
                     location === path 
-                      ? 'bg-[hsl(200,98%,39%)] text-[hsl(240,10%,3.9%)] hover:bg-[hsl(200,98%,39%)]' 
-                      : ''
+                      ? 'bg-cyan-500 text-white hover:bg-cyan-600' 
+                      : 'hover:bg-cyan-500/10 hover:text-cyan-400'
                   }`}
                 >
                   <Icon className="w-4 h-4 mr-2" />
@@ -120,14 +120,14 @@ export default function Navbar() {
                   {user.isAdmin ? 'Administrator' : 'User'}
                 </p>
               </div>
-              <div className="w-10 h-10 bg-gradient-to-br from-[hsl(200,98%,39%)] to-[hsl(200,85%,45%)] rounded-full flex items-center justify-center">
+              <div className="w-10 h-10 bg-gradient-to-br from-cyan-400 to-cyan-600 rounded-full flex items-center justify-center shadow-lg shadow-cyan-500/30">
                 <User className="w-5 h-5 text-white" />
               </div>
             </motion.div>
           )}
 
           {/* Logout Button */}
-          <Button onClick={logout} className="btn-primary">
+          <Button onClick={logout} className="bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600 text-white border-0 shadow-lg shadow-cyan-500/30 hover:shadow-cyan-500/50 transition-all duration-300">
             <LogOut className="w-4 h-4 mr-2" />
             Logout
           </Button>

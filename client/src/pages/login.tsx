@@ -39,13 +39,13 @@ export default function Login() {
               initial={{ scale: 0 }}
               animate={{ scale: 1 }}
               transition={{ delay: 0.2, type: "spring", stiffness: 200 }}
-              className="mx-auto w-16 h-16 bg-gradient-to-br from-[hsl(267,84%,81%)] to-[hsl(258,90%,66%)] rounded-2xl flex items-center justify-center weather-icon-glow"
+              className="mx-auto w-16 h-16 bg-gradient-to-br from-cyan-400 to-blue-500 rounded-2xl flex items-center justify-center shadow-lg shadow-cyan-500/30"
             >
               <Shield className="w-8 h-8 text-white" />
             </motion.div>
             
             <div className="space-y-2">
-              <CardTitle className="text-2xl font-bold bg-gradient-to-r from-[hsl(267,84%,81%)] to-[hsl(258,90%,66%)] bg-clip-text text-transparent">
+              <CardTitle className="text-2xl font-bold bg-gradient-to-r from-cyan-400 to-blue-500 bg-clip-text text-transparent">
                 {APP_CONFIG.COMPANY_NAME}
               </CardTitle>
               <CardDescription className="text-slate-400">
@@ -100,7 +100,7 @@ export default function Login() {
                   <button
                     type="button"
                     onClick={() => setShowPassword(!showPassword)}
-                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-[hsl(267,84%,81%)] transition-colors duration-200"
+                    className="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-cyan-400 transition-colors duration-200"
                     disabled={isLoading}
                   >
                     {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
@@ -115,7 +115,7 @@ export default function Login() {
               >
                 <Button
                   type="submit"
-                  className="w-full btn-primary"
+                  className="w-full bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-600 hover:to-blue-600 text-white font-bold py-2 px-4 rounded-md shadow-lg hover:shadow-cyan-500/50 transition-all duration-300"
                   disabled={isLoading || !username.trim() || !password.trim()}
                 >
                   {isLoading ? (

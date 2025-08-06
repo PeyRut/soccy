@@ -1,0 +1,682 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BeyondID SOC Rotation Dashboard - Premium Design</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        primary: {
+                            50: '#f8fafc',
+                            900: '#0f0f23',
+                            800: '#1a1a2e',
+                            700: '#16213e',
+                        },
+                        accent: {
+                            500: '#bb86fc',
+                            600: '#9a67ea',
+                            700: '#6c5ce7',
+                        },
+                        glass: {
+                            light: 'rgba(255, 255, 255, 0.1)',
+                            medium: 'rgba(255, 255, 255, 0.15)',
+                        }
+                    },
+                    fontFamily: {
+                        'inter': ['Inter', 'system-ui', 'sans-serif'],
+                    },
+                    backdropBlur: {
+                        xs: '2px',
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.5s ease-out',
+                        'slide-up': 'slideUp 0.4s ease-out',
+                        'pulse-glow': 'pulseGlow 2s ease-in-out infinite',
+                    }
+                }
+            }
+        };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        @keyframes pulseGlow {
+            0%, 100% { box-shadow: 0 0 20px rgba(187, 134, 252, 0.3); }
+            50% { box-shadow: 0 0 40px rgba(187, 134, 252, 0.6); }
+        }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+        }
+        
+        .glass-nav {
+            background: rgba(26, 26, 46, 0.9);
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        
+        .premium-shadow {
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.4), 0 10px 10px -5px rgba(0, 0, 0, 0.2);
+        }
+        
+        .hover-lift {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .hover-lift:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6);
+        }
+        
+        .gradient-border {
+            position: relative;
+            background: linear-gradient(135deg, rgba(187, 134, 252, 0.2), rgba(108, 92, 231, 0.2));
+            border: 1px solid transparent;
+        }
+        
+        .gradient-border::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            padding: 1px;
+            background: linear-gradient(135deg, #bb86fc, #6c5ce7);
+            border-radius: inherit;
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask-composite: xor;
+        }
+        
+        .news-scroll {
+            scrollbar-width: thin;
+            scrollbar-color: rgba(187, 134, 252, 0.5) transparent;
+        }
+        
+        .news-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        
+        .news-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        
+        .news-scroll::-webkit-scrollbar-thumb {
+            background: rgba(187, 134, 252, 0.5);
+            border-radius: 3px;
+        }
+        
+        .weather-icon-glow {
+            filter: drop-shadow(0 0 10px rgba(187, 134, 252, 0.3));
+        }
+        
+        .role-card-glow {
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .role-card-glow::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(187, 134, 252, 0.2), transparent);
+            transition: left 0.6s;
+        }
+        
+        .role-card-glow:hover::before {
+            left: 100%;
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-br from-primary-900 via-primary-800 to-primary-700 font-inter text-slate-100 min-h-screen">
+    
+    <!-- Navigation Bar -->
+    <nav class="glass-nav fixed w-full top-0 z-50 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div class="flex items-center space-x-4">
+                <!-- Company logo placeholder -->
+                <div class="w-10 h-10 bg-gradient-to-br from-accent-500 to-accent-700 rounded-lg flex items-center justify-center">
+                    <i class="fas fa-shield-alt text-white text-lg"></i>
+                </div>
+                <div>
+                    <h1 class="text-lg font-bold text-white">BeyondID SOC</h1>
+                    <p class="text-xs text-slate-400">Rotation Dashboard</p>
+                </div>
+            </div>
+            
+            <div class="flex items-center space-x-6">
+                <!-- Navigation Icons -->
+                <div class="flex items-center space-x-4">
+                    <button class="w-10 h-10 rounded-lg glass-card hover:bg-glass-medium transition-all duration-200 flex items-center justify-center text-slate-300 hover:text-accent-500">
+                        <i class="fas fa-calendar-alt"></i>
+                    </button>
+                    <button class="w-10 h-10 rounded-lg glass-card hover:bg-glass-medium transition-all duration-200 flex items-center justify-center text-slate-300 hover:text-accent-500">
+                        <i class="fas fa-expand"></i>
+                    </button>
+                    <button class="w-10 h-10 rounded-lg glass-card hover:bg-glass-medium transition-all duration-200 flex items-center justify-center text-slate-300 hover:text-accent-500">
+                        <i class="fas fa-user-shield"></i>
+                    </button>
+                </div>
+                
+                <!-- User Info -->
+                <div class="flex items-center space-x-3">
+                    <div class="text-right">
+                        <p class="text-sm font-medium text-white">admin</p>
+                        <p class="text-xs text-slate-400">Administrator</p>
+                    </div>
+                    <div class="w-10 h-10 bg-gradient-to-br from-accent-500 to-accent-600 rounded-full flex items-center justify-center">
+                        <i class="fas fa-user text-white text-sm"></i>
+                    </div>
+                </div>
+                
+                <!-- Logout Button -->
+                <button class="px-4 py-2 bg-gradient-to-r from-accent-600 to-accent-700 hover:from-accent-500 hover:to-accent-600 text-white rounded-lg font-medium transition-all duration-200 transform hover:scale-105">
+                    Logout
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="pt-24 pb-12 px-6">
+        <div class="max-w-7xl mx-auto">
+            
+            <!-- Header Section -->
+            <div class="text-center mb-12 animate-fade-in">
+                <h1 class="text-4xl font-bold text-white mb-4 bg-gradient-to-r from-accent-500 to-accent-700 bg-clip-text text-transparent">
+                    BeyondID SOC Rotation Dashboard
+                </h1>
+                <div class="space-y-2">
+                    <p class="text-lg text-slate-300">Week 3: January 13 - January 19, 2025</p>
+                    <p class="text-accent-400 font-medium">Next Holiday: Martin Luther King Jr. Day on January 15, 2025</p>
+                </div>
+            </div>
+
+            <!-- Week Navigation -->
+            <div class="flex items-center justify-center mb-12">
+                <div class="glass-card rounded-2xl px-8 py-4 flex items-center space-x-6">
+                    <button class="px-6 py-3 bg-gradient-to-r from-accent-600 to-accent-700 hover:from-accent-500 hover:to-accent-600 text-white rounded-xl font-medium transition-all duration-300 transform hover:scale-105 hover:shadow-lg">
+                        <i class="fas fa-chevron-left mr-2"></i>
+                        Previous Week
+                    </button>
+                    <div class="text-center">
+                        <p class="text-slate-300 font-medium">Current Week Range</p>
+                        <p class="text-accent-400 text-lg font-semibold">January 13 - January 19, 2025</p>
+                    </div>
+                    <button class="px-6 py-3 bg-gradient-to-r from-accent-600 to-accent-700 hover:from-accent-500 hover:to-accent-600 text-white rounded-xl font-medium transition-all duration-300 transform hover:scale-105 hover:shadow-lg">
+                        Next Week
+                        <i class="fas fa-chevron-right ml-2"></i>
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-4 gap-8">
+                
+                <!-- Left Section - Role Cards and Weather -->
+                <div class="lg:col-span-3 space-y-8">
+                    
+                    <!-- Role Cards -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-6">
+                        
+                        <!-- Threat Hunter Role -->
+                        <div class="glass-card rounded-2xl p-6 hover-lift role-card-glow premium-shadow animate-slide-up">
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-gradient-to-br from-accent-500 to-accent-700 rounded-2xl flex items-center justify-center mx-auto mb-4 weather-icon-glow">
+                                    <i class="fas fa-search text-2xl text-white"></i>
+                                </div>
+                                <h3 class="text-xl font-bold text-white mb-2">Threat Hunter</h3>
+                                <p class="text-accent-400 text-lg font-semibold">Randy</p>
+                                <div class="mt-4 px-3 py-1 bg-glass-light rounded-full">
+                                    <p class="text-xs text-slate-300">Current Assignment</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Threat Hunter PT2 Role -->
+                        <div class="glass-card rounded-2xl p-6 hover-lift role-card-glow premium-shadow animate-slide-up" style="animation-delay: 0.1s">
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-gradient-to-br from-accent-500 to-accent-700 rounded-2xl flex items-center justify-center mx-auto mb-4 weather-icon-glow">
+                                    <i class="fas fa-user-secret text-2xl text-white"></i>
+                                </div>
+                                <h3 class="text-xl font-bold text-white mb-2">Threat Hunter PT2</h3>
+                                <p class="text-accent-400 text-lg font-semibold">Peyton</p>
+                                <div class="mt-4 px-3 py-1 bg-glass-light rounded-full">
+                                    <p class="text-xs text-slate-300">Current Assignment</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Tech Desk Role -->
+                        <div class="glass-card rounded-2xl p-6 hover-lift role-card-glow premium-shadow animate-slide-up" style="animation-delay: 0.2s">
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-gradient-to-br from-accent-500 to-accent-700 rounded-2xl flex items-center justify-center mx-auto mb-4 weather-icon-glow">
+                                    <i class="fas fa-tools text-2xl text-white"></i>
+                                </div>
+                                <h3 class="text-xl font-bold text-white mb-2">Tech Desk</h3>
+                                <p class="text-accent-400 text-lg font-semibold">Willis</p>
+                                <div class="mt-4 px-3 py-1 bg-glass-light rounded-full">
+                                    <p class="text-xs text-slate-300">Current Assignment</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Threat Intel Role -->
+                        <div class="glass-card rounded-2xl p-6 hover-lift role-card-glow premium-shadow animate-slide-up" style="animation-delay: 0.3s">
+                            <div class="text-center">
+                                <div class="w-16 h-16 bg-gradient-to-br from-accent-500 to-accent-700 rounded-2xl flex items-center justify-center mx-auto mb-4 weather-icon-glow">
+                                    <i class="fas fa-brain text-2xl text-white"></i>
+                                </div>
+                                <h3 class="text-xl font-bold text-white mb-2">Threat Intel (WFH)</h3>
+                                <p class="text-accent-400 text-lg font-semibold">Jordan</p>
+                                <div class="mt-4 px-3 py-1 bg-glass-light rounded-full">
+                                    <p class="text-xs text-slate-300">Work From Home</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Weather Overview -->
+                    <div class="glass-card rounded-2xl p-8 premium-shadow animate-slide-up" style="animation-delay: 0.4s">
+                        <div class="flex items-center justify-between mb-8">
+                            <h2 class="text-2xl font-bold text-white">7-Day Weather Forecast</h2>
+                            <div class="text-right">
+                                <p class="text-slate-300">Allen, TX</p>
+                                <p class="text-accent-400 text-sm">Updated just now</p>
+                            </div>
+                        </div>
+                        
+                        <div class="grid grid-cols-7 gap-4">
+                            <!-- Weather Day 1 -->
+                            <div class="glass-card rounded-xl p-4 text-center hover-lift">
+                                <p class="text-sm font-semibold text-white mb-2">Mon</p>
+                                <p class="text-xs text-slate-400 mb-3">Jan 13</p>
+                                <!-- Sunny weather icon from Unsplash -->
+                                <div class="w-12 h-12 mx-auto mb-3 weather-icon-glow">
+                                    <img src="https://images.unsplash.com/photo-1601297183305-6df142704ea2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=48&h=48" alt="Sunny weather" class="w-full h-full object-cover rounded-lg">
+                                </div>
+                                <p class="text-sm font-bold text-white">72°</p>
+                                <p class="text-xs text-slate-400">54°</p>
+                                <div class="flex items-center justify-center mt-2 text-xs text-accent-400">
+                                    <i class="fas fa-tint mr-1"></i>
+                                    <span>10%</span>
+                                </div>
+                            </div>
+
+                            <!-- Weather Day 2 -->
+                            <div class="glass-card rounded-xl p-4 text-center hover-lift">
+                                <p class="text-sm font-semibold text-white mb-2">Tue</p>
+                                <p class="text-xs text-slate-400 mb-3">Jan 14</p>
+                                <!-- Partly cloudy weather from Unsplash -->
+                                <div class="w-12 h-12 mx-auto mb-3 weather-icon-glow">
+                                    <img src="https://images.unsplash.com/photo-1504608524841-42fe6f032b4b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=48&h=48" alt="Partly cloudy weather" class="w-full h-full object-cover rounded-lg">
+                                </div>
+                                <p class="text-sm font-bold text-white">68°</p>
+                                <p class="text-xs text-slate-400">51°</p>
+                                <div class="flex items-center justify-center mt-2 text-xs text-accent-400">
+                                    <i class="fas fa-tint mr-1"></i>
+                                    <span>25%</span>
+                                </div>
+                            </div>
+
+                            <!-- Weather Day 3 -->
+                            <div class="glass-card rounded-xl p-4 text-center hover-lift">
+                                <p class="text-sm font-semibold text-white mb-2">Wed</p>
+                                <p class="text-xs text-slate-400 mb-3">Jan 15</p>
+                                <!-- Rainy weather from Unsplash -->
+                                <div class="w-12 h-12 mx-auto mb-3 weather-icon-glow">
+                                    <img src="https://images.unsplash.com/photo-1556075798-4825dfaaf498?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=48&h=48" alt="Rainy weather" class="w-full h-full object-cover rounded-lg">
+                                </div>
+                                <p class="text-sm font-bold text-white">65°</p>
+                                <p class="text-xs text-slate-400">48°</p>
+                                <div class="flex items-center justify-center mt-2 text-xs text-accent-400">
+                                    <i class="fas fa-tint mr-1"></i>
+                                    <span>80%</span>
+                                </div>
+                            </div>
+
+                            <!-- Weather Day 4 -->
+                            <div class="glass-card rounded-xl p-4 text-center hover-lift">
+                                <p class="text-sm font-semibold text-white mb-2">Thu</p>
+                                <p class="text-xs text-slate-400 mb-3">Jan 16</p>
+                                <!-- Sunny weather -->
+                                <div class="w-12 h-12 mx-auto mb-3 weather-icon-glow">
+                                    <img src="https://images.unsplash.com/photo-1601297183305-6df142704ea2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=48&h=48" alt="Sunny weather" class="w-full h-full object-cover rounded-lg">
+                                </div>
+                                <p class="text-sm font-bold text-white">74°</p>
+                                <p class="text-xs text-slate-400">55°</p>
+                                <div class="flex items-center justify-center mt-2 text-xs text-accent-400">
+                                    <i class="fas fa-tint mr-1"></i>
+                                    <span>5%</span>
+                                </div>
+                            </div>
+
+                            <!-- Weather Day 5 -->
+                            <div class="glass-card rounded-xl p-4 text-center hover-lift">
+                                <p class="text-sm font-semibold text-white mb-2">Fri</p>
+                                <p class="text-xs text-slate-400 mb-3">Jan 17</p>
+                                <!-- Partly cloudy -->
+                                <div class="w-12 h-12 mx-auto mb-3 weather-icon-glow">
+                                    <img src="https://images.unsplash.com/photo-1504608524841-42fe6f032b4b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=48&h=48" alt="Partly cloudy weather" class="w-full h-full object-cover rounded-lg">
+                                </div>
+                                <p class="text-sm font-bold text-white">70°</p>
+                                <p class="text-xs text-slate-400">52°</p>
+                                <div class="flex items-center justify-center mt-2 text-xs text-accent-400">
+                                    <i class="fas fa-tint mr-1"></i>
+                                    <span>15%</span>
+                                </div>
+                            </div>
+
+                            <!-- Weather Day 6 -->
+                            <div class="glass-card rounded-xl p-4 text-center hover-lift">
+                                <p class="text-sm font-semibold text-white mb-2">Sat</p>
+                                <p class="text-xs text-slate-400 mb-3">Jan 18</p>
+                                <!-- Sunny -->
+                                <div class="w-12 h-12 mx-auto mb-3 weather-icon-glow">
+                                    <img src="https://images.unsplash.com/photo-1601297183305-6df142704ea2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=48&h=48" alt="Sunny weather" class="w-full h-full object-cover rounded-lg">
+                                </div>
+                                <p class="text-sm font-bold text-white">76°</p>
+                                <p class="text-xs text-slate-400">57°</p>
+                                <div class="flex items-center justify-center mt-2 text-xs text-accent-400">
+                                    <i class="fas fa-tint mr-1"></i>
+                                    <span>0%</span>
+                                </div>
+                            </div>
+
+                            <!-- Weather Day 7 -->
+                            <div class="glass-card rounded-xl p-4 text-center hover-lift">
+                                <p class="text-sm font-semibold text-white mb-2">Sun</p>
+                                <p class="text-xs text-slate-400 mb-3">Jan 19</p>
+                                <!-- Sunny -->
+                                <div class="w-12 h-12 mx-auto mb-3 weather-icon-glow">
+                                    <img src="https://images.unsplash.com/photo-1601297183305-6df142704ea2?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=48&h=48" alt="Sunny weather" class="w-full h-full object-cover rounded-lg">
+                                </div>
+                                <p class="text-sm font-bold text-white">78°</p>
+                                <p class="text-xs text-slate-400">59°</p>
+                                <div class="flex items-center justify-center mt-2 text-xs text-accent-400">
+                                    <i class="fas fa-tint mr-1"></i>
+                                    <span>0%</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Section - News Feed -->
+                <div class="lg:col-span-1">
+                    <div class="glass-card rounded-2xl p-6 premium-shadow animate-slide-up" style="animation-delay: 0.5s">
+                        <div class="flex items-center justify-between mb-6">
+                            <h2 class="text-xl font-bold text-white">Cybersecurity News</h2>
+                            <div class="w-3 h-3 bg-green-400 rounded-full animate-pulse-glow"></div>
+                        </div>
+                        
+                        <div class="space-y-4 max-h-96 overflow-y-auto news-scroll">
+                            <!-- News Item 1 -->
+                            <div class="glass-card rounded-xl p-4 hover:bg-glass-medium transition-all duration-200 cursor-pointer">
+                                <div class="flex space-x-3">
+                                    <!-- Cybersecurity news thumbnail -->
+                                    <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=60&h=60" alt="Cybersecurity news" class="w-12 h-12 object-cover rounded-lg flex-shrink-0">
+                                    <div class="flex-1 min-w-0">
+                                        <h3 class="text-sm font-semibold text-white line-clamp-2 mb-1">
+                                            New Zero-Day Vulnerability Discovered in Enterprise Systems
+                                        </h3>
+                                        <p class="text-xs text-slate-400 line-clamp-2 mb-2">
+                                            Security researchers have identified a critical vulnerability affecting major enterprise applications...
+                                        </p>
+                                        <p class="text-xs text-accent-400">2 hours ago</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- News Item 2 -->
+                            <div class="glass-card rounded-xl p-4 hover:bg-glass-medium transition-all duration-200 cursor-pointer">
+                                <div class="flex space-x-3">
+                                    <!-- Hacking news thumbnail -->
+                                    <img src="https://images.unsplash.com/photo-1563206767-5b18f218e8de?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=60&h=60" alt="Hacking news" class="w-12 h-12 object-cover rounded-lg flex-shrink-0">
+                                    <div class="flex-1 min-w-0">
+                                        <h3 class="text-sm font-semibold text-white line-clamp-2 mb-1">
+                                            Advanced Persistent Threat Group Targets Healthcare
+                                        </h3>
+                                        <p class="text-xs text-slate-400 line-clamp-2 mb-2">
+                                            APT group launches sophisticated campaign against healthcare infrastructure...
+                                        </p>
+                                        <p class="text-xs text-accent-400">4 hours ago</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- News Item 3 -->
+                            <div class="glass-card rounded-xl p-4 hover:bg-glass-medium transition-all duration-200 cursor-pointer">
+                                <div class="flex space-x-3">
+                                    <!-- Security news thumbnail -->
+                                    <img src="https://images.unsplash.com/photo-1614064641938-3bbee52942c7?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=60&h=60" alt="Security news" class="w-12 h-12 object-cover rounded-lg flex-shrink-0">
+                                    <div class="flex-1 min-w-0">
+                                        <h3 class="text-sm font-semibold text-white line-clamp-2 mb-1">
+                                            CISA Issues Emergency Directive on Critical Infrastructure
+                                        </h3>
+                                        <p class="text-xs text-slate-400 line-clamp-2 mb-2">
+                                            Federal cybersecurity agency mandates immediate security measures...
+                                        </p>
+                                        <p class="text-xs text-accent-400">6 hours ago</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- News Item 4 -->
+                            <div class="glass-card rounded-xl p-4 hover:bg-glass-medium transition-all duration-200 cursor-pointer">
+                                <div class="flex space-x-3">
+                                    <!-- Data breach news thumbnail -->
+                                    <img src="https://images.unsplash.com/photo-1555949963-aa79dcee981c?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=60&h=60" alt="Data breach news" class="w-12 h-12 object-cover rounded-lg flex-shrink-0">
+                                    <div class="flex-1 min-w-0">
+                                        <h3 class="text-sm font-semibold text-white line-clamp-2 mb-1">
+                                            Major Data Breach Affects Millions of Users
+                                        </h3>
+                                        <p class="text-xs text-slate-400 line-clamp-2 mb-2">
+                                            Large-scale breach exposes sensitive user information across multiple platforms...
+                                        </p>
+                                        <p class="text-xs text-accent-400">8 hours ago</p>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- News Item 5 -->
+                            <div class="glass-card rounded-xl p-4 hover:bg-glass-medium transition-all duration-200 cursor-pointer">
+                                <div class="flex space-x-3">
+                                    <!-- Ransomware news thumbnail -->
+                                    <img src="https://pixabay.com/get/gafa17991fd54659c29c5079a565d4f2ddbd097da473944819c70691c517d0027ab42d2b38027c990516d9540a25ac42ed489b6709f28956b6547402d70bbbec4_1280.jpg" alt="Ransomware news" class="w-12 h-12 object-cover rounded-lg flex-shrink-0">
+                                    <div class="flex-1 min-w-0">
+                                        <h3 class="text-sm font-semibold text-white line-clamp-2 mb-1">
+                                            New Ransomware Variant Targets Small Businesses
+                                        </h3>
+                                        <p class="text-xs text-slate-400 line-clamp-2 mb-2">
+                                            Emerging ransomware family focuses on small to medium enterprises...
+                                        </p>
+                                        <p class="text-xs text-accent-400">12 hours ago</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mt-6 pt-4 border-t border-glass-light">
+                            <button class="w-full px-4 py-2 text-sm font-medium text-accent-400 hover:text-accent-300 transition-colors duration-200">
+                                View All News <i class="fas fa-arrow-right ml-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Calendar Preview Section -->
+            <div class="mt-12 glass-card rounded-2xl p-8 premium-shadow animate-slide-up" style="animation-delay: 0.6s">
+                <div class="flex items-center justify-between mb-8">
+                    <h2 class="text-2xl font-bold text-white">January 2025 - Rotation Calendar</h2>
+                    <button class="px-6 py-3 bg-gradient-to-r from-accent-600 to-accent-700 hover:from-accent-500 hover:to-accent-600 text-white rounded-xl font-medium transition-all duration-300 transform hover:scale-105">
+                        <i class="fas fa-calendar-alt mr-2"></i>
+                        View Full Calendar
+                    </button>
+                </div>
+                
+                <div class="grid grid-cols-7 gap-4">
+                    <!-- Calendar Header -->
+                    <div class="text-center font-semibold text-accent-400 py-2">Mon</div>
+                    <div class="text-center font-semibold text-accent-400 py-2">Tue</div>
+                    <div class="text-center font-semibold text-accent-400 py-2">Wed</div>
+                    <div class="text-center font-semibold text-accent-400 py-2">Thu</div>
+                    <div class="text-center font-semibold text-accent-400 py-2">Fri</div>
+                    <div class="text-center font-semibold text-accent-400 py-2">Sat</div>
+                    <div class="text-center font-semibold text-accent-400 py-2">Sun</div>
+                    
+                    <!-- Empty cells for start of month -->
+                    <div class="h-24"></div>
+                    <div class="h-24"></div>
+                    
+                    <!-- Calendar Days -->
+                    <div class="glass-card rounded-lg p-2 min-h-24 hover:bg-glass-medium transition-all duration-200">
+                        <div class="font-bold text-white mb-1">1</div>
+                        <div class="text-xs space-y-1">
+                            <div class="text-accent-400">TH: Willis</div>
+                            <div class="text-slate-400">PT2: Jordan</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Continue with more calendar days... -->
+                    <div class="glass-card rounded-lg p-2 min-h-24 hover:bg-glass-medium transition-all duration-200">
+                        <div class="font-bold text-white mb-1">2</div>
+                        <div class="text-xs space-y-1">
+                            <div class="text-accent-400">TH: Willis</div>
+                            <div class="text-slate-400">PT2: Jordan</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Current week highlight -->
+                    <div class="glass-card rounded-lg p-2 min-h-24 bg-gradient-to-br from-accent-500/20 to-accent-700/20 border border-accent-500/50">
+                        <div class="font-bold text-white mb-1">13</div>
+                        <div class="text-xs space-y-1">
+                            <div class="text-accent-400">TH: Randy</div>
+                            <div class="text-slate-400">PT2: Peyton</div>
+                        </div>
+                        <div class="mt-1 px-1 py-0.5 bg-accent-500 text-white text-xs rounded text-center">
+                            Current
+                        </div>
+                    </div>
+                    
+                    <!-- Holiday indication -->
+                    <div class="glass-card rounded-lg p-2 min-h-24 hover:bg-glass-medium transition-all duration-200 relative">
+                        <div class="font-bold text-white mb-1">15</div>
+                        <div class="text-xs space-y-1">
+                            <div class="text-accent-400">TH: Randy</div>
+                            <div class="text-slate-400">PT2: Peyton</div>
+                        </div>
+                        <div class="absolute top-1 right-1 w-2 h-2 bg-red-500 rounded-full"></div>
+                        <div class="mt-1 px-1 py-0.5 bg-red-500/20 text-red-300 text-xs rounded text-center">
+                            Holiday
+                        </div>
+                    </div>
+                    
+                    <!-- Continue pattern for remaining days in week -->
+                    <div class="glass-card rounded-lg p-2 min-h-24 hover:bg-glass-medium transition-all duration-200">
+                        <div class="font-bold text-white mb-1">17</div>
+                        <div class="text-xs space-y-1">
+                            <div class="text-accent-400">TH: Randy</div>
+                            <div class="text-slate-400">PT2: Peyton</div>
+                        </div>
+                    </div>
+                    
+                    <div class="glass-card rounded-lg p-2 min-h-24 hover:bg-glass-medium transition-all duration-200">
+                        <div class="font-bold text-white mb-1">18</div>
+                        <div class="text-xs space-y-1">
+                            <div class="text-accent-400">TH: Randy</div>
+                            <div class="text-slate-400">PT2: Peyton</div>
+                        </div>
+                    </div>
+                    
+                    <div class="glass-card rounded-lg p-2 min-h-24 hover:bg-glass-medium transition-all duration-200">
+                        <div class="font-bold text-white mb-1">19</div>
+                        <div class="text-xs space-y-1">
+                            <div class="text-accent-400">TH: Randy</div>
+                            <div class="text-slate-400">PT2: Peyton</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="glass-nav mt-12 px-6 py-4">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div class="flex items-center space-x-6">
+                <p class="text-sm text-slate-300">
+                    Current Time: <span class="text-accent-400 font-medium">January 13, 2025 02:45 PM</span>
+                </p>
+                <p class="text-sm text-slate-300">
+                    Next Rotation Update: <span class="text-accent-400 font-medium">January 20, 2025</span>
+                </p>
+            </div>
+            <div class="flex items-center space-x-4">
+                <div class="flex items-center space-x-2">
+                    <div class="w-2 h-2 bg-green-400 rounded-full animate-pulse"></div>
+                    <span class="text-xs text-slate-400">System Online</span>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Add interactive functionality placeholder
+        (function() {
+            // TODO: Implement rotation logic that matches the original app
+            // TODO: Add calendar navigation functionality
+            // TODO: Implement weather data fetching
+            // TODO: Add news feed auto-refresh
+            // TODO: Implement user authentication
+            // TODO: Add admin panel functionality
+            
+            // Smooth animations on scroll
+            const observerOptions = {
+                threshold: 0.1,
+                rootMargin: '0px 0px -50px 0px'
+            };
+            
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.style.opacity = '1';
+                        entry.target.style.transform = 'translateY(0)';
+                    }
+                });
+            }, observerOptions);
+            
+            // Observe all animated elements
+            document.querySelectorAll('.animate-slide-up').forEach(el => {
+                el.style.opacity = '0';
+                el.style.transform = 'translateY(20px)';
+                el.style.transition = 'opacity 0.6s ease-out, transform 0.6s ease-out';
+                observer.observe(el);
+            });
+            
+            // Role card click interactions
+            document.querySelectorAll('.role-card-glow').forEach(card => {
+                card.addEventListener('click', function() {
+                    const employeeName = this.querySelector('.text-accent-400').textContent;
+                    // TODO: Show employee details modal
+                    console.log(`Clicked on ${employeeName}`);
+                });
+            });
+        })();
+    </script>
+</body>
+</html>
